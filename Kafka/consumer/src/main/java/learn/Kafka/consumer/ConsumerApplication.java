@@ -21,7 +21,7 @@ public class ConsumerApplication {
 //
 //	}
 
-	@KafkaListener(id = "consumer_Grp",topics = "test")
+	@KafkaListener(id = "listner_id",topics = "test")
 	public void listen(String in){
 		System.out.println(in+"\n"+"Got this message at "+java.time.LocalDateTime.now());
 	}
