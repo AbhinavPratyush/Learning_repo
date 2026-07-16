@@ -1,11 +1,16 @@
 package learn.Kafka.consumer;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.json.JsonMapper;
 import org.apache.kafka.clients.admin.NewTopic;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.config.TopicBuilder;
+
+import java.io.IOException;
 
 @SpringBootApplication
 public class ConsumerApplication {
@@ -21,9 +26,14 @@ public class ConsumerApplication {
 //
 //	}
 
+
+
+//	@Autowired
+	ObjectMapper objectMapper=new ObjectMapper();
 	@KafkaListener(id = "listner_id",topics = "test")
-	public void listen(String in){
-		System.out.println(in+"\n"+"Got this message at "+java.time.LocalDateTime.now());
+	public void listen(byte[] byteArray) throws IOException {
+		Order order= objectMapper.readValue(byteArray,Order.class);
+//		System.out.println(order.toString());
 	}
 
 }

@@ -1,6 +1,7 @@
 package learn.Kafka.producer;
 
 import org.apache.kafka.clients.admin.NewTopic;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -11,6 +12,9 @@ import org.springframework.kafka.core.KafkaTemplate;
 import java.time.LocalDateTime;
 @SpringBootApplication
 public class ProducerApplication {
+
+	@Autowired
+	KafkaService kafkaService;
 
 	public static void main(String[] args) {
 		SpringApplication.run(ProducerApplication.class, args);
@@ -24,10 +28,9 @@ public class ProducerApplication {
 	}
 
 	@Bean
-	 public ApplicationRunner runner(KafkaTemplate<String,String>template){
+	 public ApplicationRunner runner(){
 		return run->{
-			String msg="this message is deliverd at "+LocalDateTime.now();
-			template.send("test",msg);
+			kafkaService.hitIt();
 		};
 
 	}
